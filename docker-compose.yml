@@ -1,0 +1,29 @@
+services:
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: your_strong_password
+      MYSQL_DATABASE: wordpress_db
+      MYSQL_USER: db_user
+      MYSQL_PASSWORD: db_user_pass
+    volumes:
+      - db_data:/var/lib/mysql
+
+  wordpress:
+    image: wordpress:latest
+    ports:
+      - "8081:80"
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_NAME: wordpress_db
+      WORDPRESS_DB_USER: db_user
+      WORDPRESS_DB_PASSWORD: db_user_pass
+    volumes:
+      # Persist WordPress plugin
+      - ./wp-content/plugins/wp-keycloak-login:/var/www/html/wp-content/plugins/wp-keycloak-login
+      # Persist WordPress data
+      - wordpress_data:/var/www/html
+
+volumes:
+  db_data:
+  wordpress_data:
