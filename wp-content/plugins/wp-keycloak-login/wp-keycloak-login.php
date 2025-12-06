@@ -60,3 +60,16 @@ function wp_kc_base_url_field_cb()
     $value = isset($options['base_url']) ? esc_attr($options['base_url']) : '';
     echo "<input type='text' name='wp_kc_settings[base_url]' value='{$value}' class='regular-text' />";
 }
+
+add_filter('login_message', function ($message) {
+    $login_url = wp_login_url();
+    $kc_login_url = add_query_arg('kc_login', 1, $login_url);
+
+    $btn = "<p style='text-align:center;'>
+        <a href='" . esc_url($kc_login_url) . "' class='button button-primary'>
+            Login dengan Keycloak
+        </a>
+    </p>";
+
+    return $message . $btn;
+});
